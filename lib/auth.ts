@@ -3,20 +3,21 @@ import { APIError } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
-const db = client.db(process.env.MONGODB_DB || "krishihaat");
+const clean = (v?: string) => (v ?? "").trim().replace(/^["']|["']$/g, "");
+const client = new MongoClient(clean(process.env.MONGODB_URI));
+const db = client.db(clean(process.env.MONGODB_DB) || "krishihaat");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
-  secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL,
+  secret: clean(process.env.BETTER_AUTH_SECRET),
+  baseURL: clean(process.env.BETTER_AUTH_URL),
   // The production domain (BETTER_AUTH_URL) and localhost are trusted origins.
-  trustedOrigins: [process.env.BETTER_AUTH_URL, "http://localhost:3000"].filter(Boolean) as string[],
+  trustedOrigins: [clean(process.env.BETTER_AUTH_URL), "http://localhost:3000"].filter(Boolean) as string[],
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   socialProviders: {
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      clientId: clean(process.env.GOOGLE_CLIENT_ID),
+      clientSecret: clean(process.env.GOOGLE_CLIENT_SECRET),
     },
   },
   user: {

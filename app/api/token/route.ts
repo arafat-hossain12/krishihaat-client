@@ -11,7 +11,7 @@ export async function GET() {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
-  const secret = process.env.JWT_SECRET;
+  const secret = (process.env.JWT_SECRET ?? "").trim().replace(/^["']|["']$/g, "");
   if (!secret) {
     return NextResponse.json({ message: "Server is not configured" }, { status: 500 });
   }
