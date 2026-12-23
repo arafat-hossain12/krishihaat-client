@@ -13,6 +13,15 @@ export const auth = betterAuth({
   baseURL: clean(process.env.BETTER_AUTH_URL),
   // The production domain (BETTER_AUTH_URL) and localhost are trusted origins.
   trustedOrigins: [clean(process.env.BETTER_AUTH_URL), "http://localhost:3000"].filter(Boolean) as string[],
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 300,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 60 },
+      "/sign-up/email": { window: 60, max: 60 },
+    },
+  },
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   socialProviders: {
     google: {
