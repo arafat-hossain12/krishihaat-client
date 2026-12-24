@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="Sunrise over green farm rows with a basket of fresh harvest">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde7b0"/><stop offset="0.55" stop-color="#fbd38d"/><stop offset="1" stop-color="#f6ad55"/></linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bbf59"/><stop offset="1" stop-color="#3f8f3a"/></linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa84a"/><stop offset="1" stop-color="#2f7a36"/></linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a36"/><stop offset="1" stop-color="#1f5a2a"/></linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff7d6"/><stop offset="0.6" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="900" height="700" fill="url(#sky)"/>
+  <circle cx="640" cy="230" r="190" fill="url(#sun)"/>
+  <circle cx="640" cy="230" r="70" fill="#fff3bf"/>
+  <path d="M0 360 Q 200 270 420 340 T 900 320 V700 H0Z" fill="url(#hill1)"/>
+  <path d="M0 430 Q 260 350 520 420 T 900 400 V700 H0Z" fill="url(#hill2)"/>
+  <path d="M0 500 Q 300 440 600 490 T 900 480 V700 H0Z" fill="url(#field)"/>
+  <g stroke="#a7e08f" stroke-width="5" stroke-linecap="round" opacity="0.55">
+    <path d="M60 700 Q 260 560 430 505"/><path d="M200 700 Q 340 570 470 508"/><path d="M340 700 Q 430 575 505 510"/>
+    <path d="M480 700 Q 520 580 540 512"/><path d="M620 700 Q 610 585 575 512"/><path d="M760 700 Q 700 590 610 510"/><path d="M890 700 Q 790 595 645 508"/>
+  </g>
+  <g fill="#e8f7d4" opacity="0.9"><ellipse cx="130" cy="130" rx="60" ry="16"/><ellipse cx="170" cy="118" rx="42" ry="14"/><ellipse cx="380" cy="86" rx="52" ry="13"/><ellipse cx="412" cy="76" rx="34" ry="11"/></g>
+  <g transform="translate(120 440)">
+    <path d="M0 40 Q 130 20 260 40 L 240 170 Q 130 192 20 170 Z" fill="#b7791f"/>
+    <path d="M0 40 Q 130 20 260 40" fill="none" stroke="#8a5a14" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#8a5a14" stroke-width="4" opacity="0.5"><path d="M30 70 L 42 168"/><path d="M80 62 L 86 178"/><path d="M130 60 V 182"/><path d="M180 62 L 174 178"/><path d="M230 70 L 218 168"/></g>
+    <circle cx="55" cy="26" r="34" fill="#f6ad55"/><circle cx="55" cy="26" r="34" fill="none" stroke="#dd6b20" stroke-width="4"/>
+    <circle cx="125" cy="14" r="38" fill="#f6e05e"/><circle cx="125" cy="14" r="38" fill="none" stroke="#d69e2e" stroke-width="4"/>
+    <circle cx="198" cy="28" r="33" fill="#fc8181"/><circle cx="198" cy="28" r="33" fill="none" stroke="#e53e3e" stroke-width="4"/>
+    <circle cx="90" cy="2" r="28" fill="#68d391"/><circle cx="90" cy="2" r="28" fill="none" stroke="#2f855a" stroke-width="4"/>
+    <circle cx="162" cy="0" r="26" fill="#f6ad55"/><circle cx="162" cy="0" r="26" fill="none" stroke="#dd6b20" stroke-width="4"/>
+    <path d="M122 -26 q 8 -24 30 -30" fill="none" stroke="#2f855a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M140 -48 q 22 -4 28 12 q -22 10 -28 -12z" fill="#38a169"/>
+  </g>
+</svg>

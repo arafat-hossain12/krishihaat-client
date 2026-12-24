@@ -32,7 +32,7 @@ export default function Hero() {
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
           <div className="overflow-hidden rounded-[2rem] border-4 border-base-100 shadow-2xl">
-            <SafeImg src="https://loremflickr.com/900/700/farm,harvest" alt="Farmers harvesting fresh produce" className="aspect-[9/7] w-full object-cover" />
+            <SafeImg src="/hero.svg" alt="Farmers harvesting fresh produce" className="aspect-[9/7] w-full object-cover" />
           </div>
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }}
             className="absolute -bottom-5 -left-3 rounded-box border border-base-300 bg-base-100 px-4 py-3 shadow-lg sm:-left-8">
