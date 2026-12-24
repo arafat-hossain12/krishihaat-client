@@ -65,12 +65,19 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
     0
   );
 
-  let res: Response;
-  try {
-    res = await run(false);
-  } catch (err) {
-    if (err instanceof ApiError) throw err;
-    throw unreachable;
+  // The free Render server sleeps when idle and takes up to a minute to wake.
+  // Reads are retried quietly so a visitor sees data instead of an error.
+  const attempts = method === "GET" ? 7 : 1;
+  let res!: Response;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      res = await run(false);
+      if (res.status < 502 || res.status > 504 || i === attempts - 1) break;
+    } catch (err) {
+      if (err instanceof ApiError) throw err;
+      if (i === attempts - 1) throw unreachable;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 6000));
   }
 
   if (res.status === 401 && auth) {
