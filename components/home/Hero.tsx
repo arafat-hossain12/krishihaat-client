@@ -1,11 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiSearch } from "react-icons/fi";
 import SafeImg from "../SafeImg";
+import { api } from "@/lib/api";
+import { useFetch } from "@/lib/useFetch";
+import { daysUntil } from "@/lib/utils";
+import type { BatchList } from "@/lib/types";
 
 export default function Hero() {
+  // The batch harvesting soonest is shown as a live floating card.
+  const { data } = useFetch(() => api<BatchList>("/api/batches", { auth: false, query: { limit: 1, available: true, sort: "harvest-asc" } }), []);
+  const next = data?.batches[0];
+  const router = useRouter();
+  const [term, setTerm] = useState("");
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = term.trim();
+    router.push(q ? `/batches?search=${encodeURIComponent(q)}` : "/batches");
+  };
   return (
     <section className="field-rows relative overflow-hidden bg-base-200">
       <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
@@ -19,7 +35,13 @@ export default function Hero() {
           <p className="mt-5 max-w-lg text-lg leading-relaxed opacity-75">
             Pre-order mangoes, rice, hilsa, honey and more straight from verified farmer groups across Bangladesh. Pay online, and we deliver when it is picked.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <form onSubmit={submit} role="search" className="mt-7 flex max-w-lg items-center gap-2 rounded-full border border-base-300 bg-base-100 p-1.5 pl-5 shadow-md focus-within:border-primary">
+            <FiSearch className="h-5 w-5 shrink-0 opacity-50" aria-hidden />
+            <input value={term} onChange={(e) => setTerm(e.target.value)} maxLength={60} aria-label="Search harvests"
+              placeholder="Search a crop, e.g. mango, honey, hilsa" className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:opacity-50 sm:text-base" />
+            <button type="submit" className="btn btn-primary rounded-full">Search</button>
+          </form>
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/batches" className="btn btn-primary btn-lg">Browse Harvests <FiArrowRight /></Link>
             <Link href="/register" className="btn btn-outline btn-lg">Sell Your Harvest</Link>
           </div>
@@ -35,9 +57,31 @@ export default function Hero() {
             <SafeImg src="/hero.svg" alt="Farmers harvesting fresh produce" className="aspect-[9/7] w-full object-cover" />
           </div>
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }}
-            className="absolute -bottom-5 -left-3 rounded-box border border-base-300 bg-base-100 px-4 py-3 shadow-lg sm:-left-8">
-            <p className="text-xs opacity-60">Next harvest</p>
-            <p className="font-bold">Fresh batches every week</p>
+            className="absolute -bottom-6 -left-2 w-[17.5rem] rounded-box border border-base-300 bg-base-100 p-3 shadow-xl sm:-left-8 sm:w-72">
+            {next ? (
+              <Link href={`/batches/${next._id}`} className="block">
+                <div className="flex items-center gap-3">
+                  <SafeImg src={next.image} alt={next.title} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                  <div className="min-w-0">
+                    <p className="text-[0.7rem] font-bold uppercase tracking-wide text-primary">Next harvest</p>
+                    <p className="truncate font-bold leading-tight">{next.title}</p>
+                    <p className="truncate text-xs opacity-60">{next.farmName || next.operatorName}</p>
+                  </div>
+                </div>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-base-300">
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round(((next.totalKg - next.availableKg) / next.totalKg) * 100)}%` }} />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-xs">
+                  <span className="opacity-65">{next.availableKg.toLocaleString("en-US")} kg left · {Math.max(0, daysUntil(next.harvestDate))} days to harvest</span>
+                  <span className="text-sm font-extrabold">৳{next.pricePerKg}/kg</span>
+                </div>
+              </Link>
+            ) : (
+              <>
+                <p className="text-xs opacity-60">Next harvest</p>
+                <p className="font-bold">Fresh batches every week</p>
+              </>
+            )}
           </motion.div>
         </motion.div>
       </div>
