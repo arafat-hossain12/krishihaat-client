@@ -11,6 +11,8 @@ import { useFetch } from "@/lib/useFetch";
 import { daysUntil } from "@/lib/utils";
 import type { BatchList } from "@/lib/types";
 
+const cleanTitle = (t: string) => t.replace(/[\s\-–—:|,]+$/, "").trim();
+
 export default function Hero() {
   // The batch harvesting soonest is shown as a live floating card.
   const { data } = useFetch(() => api<BatchList>("/api/batches", { auth: false, query: { limit: 1, available: true, sort: "harvest-asc" } }), []);
@@ -24,9 +26,9 @@ export default function Hero() {
   };
   return (
     <section className="field-rows relative overflow-hidden bg-base-200">
-      <div className="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div className="container-page grid items-center gap-10 pb-20 pt-16 lg:grid-cols-2 lg:pb-28 lg:pt-28">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+          <span className="mb-5 inline-block rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
             Farm to home, before the harvest
           </span>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
@@ -57,14 +59,14 @@ export default function Hero() {
             <SafeImg src="/hero.svg" alt="Farmers harvesting fresh produce" className="aspect-[9/7] w-full object-cover" />
           </div>
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }}
-            className="absolute -bottom-6 -left-2 w-[17.5rem] rounded-box border border-base-300 bg-base-100 p-3 shadow-xl sm:-left-8 sm:w-72">
+            className="absolute -bottom-8 right-2 w-[17.5rem] rounded-box border border-base-300 bg-base-100 p-3 shadow-xl sm:-right-4 sm:w-72">
             {next ? (
               <Link href={`/batches/${next._id}`} className="block">
                 <div className="flex items-center gap-3">
-                  <SafeImg src={next.image} alt={next.title} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                  <SafeImg src={next.image} alt={cleanTitle(next.title)} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
                   <div className="min-w-0">
                     <p className="text-[0.7rem] font-bold uppercase tracking-wide text-primary">Next harvest</p>
-                    <p className="truncate font-bold leading-tight">{next.title}</p>
+                    <p className="truncate font-bold leading-tight">{cleanTitle(next.title)}</p>
                     <p className="truncate text-xs opacity-60">{next.farmName || next.operatorName}</p>
                   </div>
                 </div>
