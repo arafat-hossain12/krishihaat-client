@@ -11,7 +11,7 @@ import { useFetch } from "@/lib/useFetch";
 import { daysUntil } from "@/lib/utils";
 import type { BatchList } from "@/lib/types";
 
-const cleanTitle = (t: string) => t.replace(/[\s\-–—:|,]+$/, "").trim();
+const cleanTitle = (t: string) => t.split(/\s[-–—|:]\s/)[0].replace(/[\s\-–—:|,]+$/, "").trim() || t;
 
 export default function Hero() {
   // The batch harvesting soonest is shown as a live floating card.
@@ -40,7 +40,7 @@ export default function Hero() {
           <form onSubmit={submit} role="search" className="mt-7 flex max-w-lg items-center gap-2 rounded-full border border-base-300 bg-base-100 p-1.5 pl-5 shadow-md focus-within:border-primary">
             <FiSearch className="h-5 w-5 shrink-0 opacity-50" aria-hidden />
             <input value={term} onChange={(e) => setTerm(e.target.value)} maxLength={60} aria-label="Search harvests"
-              placeholder="Search a crop, e.g. mango, honey, hilsa" className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:opacity-50 sm:text-base" />
+              placeholder="Search crops, e.g. mango" className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:opacity-50 sm:text-base" />
             <button type="submit" className="btn btn-primary rounded-full">Search</button>
           </form>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -59,7 +59,7 @@ export default function Hero() {
             <SafeImg src="/hero.svg" alt="Farmers harvesting fresh produce" className="aspect-[9/7] w-full object-cover" />
           </div>
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }}
-            className="absolute -bottom-8 right-2 w-[17.5rem] rounded-box border border-base-300 bg-base-100 p-3 shadow-xl sm:-right-4 sm:w-72">
+            className="relative mt-4 w-full rounded-box border border-base-300 bg-base-100 p-3 shadow-xl sm:absolute sm:-bottom-8 sm:-right-4 sm:mt-0 sm:w-72">
             {next ? (
               <Link href={`/batches/${next._id}`} className="block">
                 <div className="flex items-center gap-3">
