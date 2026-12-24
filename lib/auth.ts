@@ -23,6 +23,7 @@ export const auth = betterAuth({
     },
   },
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
+  account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
   socialProviders: {
     google: {
       clientId: clean(process.env.GOOGLE_CLIENT_ID),
