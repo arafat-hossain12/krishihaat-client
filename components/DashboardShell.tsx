@@ -78,8 +78,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
         </div>
       </div>
 
-      <div className={`grid min-h-[calc(100vh-8rem)] gap-6 px-4 py-6 sm:px-6 ${collapsed ? "lg:grid-cols-[4.5rem_1fr]" : "lg:grid-cols-[15rem_1fr]"}`}>
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+      <div className={`grid min-h-[calc(100vh-8rem)] grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 sm:px-6 ${collapsed ? "lg:grid-cols-[4.5rem_1fr]" : "lg:grid-cols-[15rem_1fr]"}`}>
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <nav className="flex gap-1 overflow-x-auto rounded-box border border-base-300 bg-base-100 p-2 lg:flex-col" aria-label="Dashboard">
             {items.map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href} title={label}
